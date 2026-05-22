@@ -1,0 +1,1230 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MHC 16 Years Landing Design</title>
+  <style>
+    :root {
+      --blue: #1e4797;
+      --blue-2: #153573;
+      --orange: #f89522;
+      --red: #eb3537;
+      --green: #4fa956;
+      --gray: #818182;
+      --ink: #10213f;
+      --paper: #f7f9fc;
+      --line: rgba(30, 71, 151, .16);
+      font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      overflow-x: hidden;
+    }
+    html { scroll-behavior: smooth; }
+    .topbar {
+      position: fixed;
+      z-index: 10;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 4vw, 64px);
+      background: rgba(255, 255, 255, .84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(30, 71, 151, .12);
+    }
+    .logo {
+      height: 42px;
+      max-width: 210px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--blue);
+      letter-spacing: .08em;
+    }
+    .nav a {
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nav a:hover {
+      color: var(--orange);
+    }
+    .lang {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid rgba(30, 71, 151, .24);
+      height: 34px;
+      background: #fff;
+    }
+    .lang button {
+      border: 0;
+      background: transparent;
+      color: var(--blue);
+      min-width: 44px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .lang button.active {
+      background: var(--blue);
+      color: #fff;
+    }
+    section {
+      position: relative;
+      min-height: 100vh;
+      padding: clamp(76px, 8vw, 120px) clamp(22px, 5vw, 72px);
+    }
+    .hero {
+      min-height: 96vh;
+      display: grid;
+      align-items: end;
+      color: #fff;
+      overflow: hidden;
+      padding-top: 120px;
+      background: #0f2d68;
+    }
+    .hero .hero-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.68) saturate(.95) contrast(1.02);
+      opacity: 0;
+      animation: heroFade 36s linear infinite;
+    }
+    .hero .hero-slide:nth-child(1) { animation-delay: 0s; }
+    .hero .hero-slide:nth-child(2) { animation-delay: 6s; }
+    .hero .hero-slide:nth-child(3) { animation-delay: 12s; }
+    .hero .hero-slide:nth-child(4) { animation-delay: 18s; }
+    .hero .hero-slide:nth-child(5) { animation-delay: 24s; }
+    .hero .hero-slide:nth-child(6) { animation-delay: 30s; }
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0,0,0,.58), rgba(0,0,0,.58)),
+        linear-gradient(90deg, rgba(13, 39, 89, .78), rgba(13, 39, 89, .28) 58%, rgba(13, 39, 89, .5)),
+        linear-gradient(0deg, rgba(7, 18, 42, .82), transparent 46%);
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, .5fr);
+      gap: clamp(28px, 5vw, 80px);
+      align-items: end;
+      width: min(1240px, 100%);
+      margin: 0 auto;
+    }
+    .kicker,
+    .hero-company {
+      color: var(--orange);
+      text-transform: uppercase;
+      font-size: clamp(13px, 1.2vw, 16px);
+      letter-spacing: .18em;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+    .hero-company {
+      color: rgba(255,255,255,.9);
+      font-size: clamp(11px, .92vw, 13px);
+      letter-spacing: .16em;
+      margin-bottom: 22px;
+      white-space: nowrap;
+      text-shadow: 0 8px 24px rgba(0,0,0,.6);
+    }
+    h1,
+    .hero-title {
+      margin: 0;
+      font-size: clamp(38px, 5.65vw, 78px);
+      line-height: 1;
+      letter-spacing: 0;
+      max-width: 900px;
+      text-transform: uppercase;
+      text-shadow:
+        0 16px 42px rgba(0,0,0,.56),
+        0 0 30px rgba(248,149,34,.24);
+    }
+    .hero-title .line {
+      display: block;
+      white-space: nowrap;
+    }
+    .hero-title .line + .line {
+      margin-top: .22em;
+    }
+    .hero-title .highlight {
+      display: inline-block;
+      color: #fff;
+    }
+    .hero-copy {
+      max-width: 680px;
+      margin-top: 26px;
+      font-size: clamp(17px, 2vw, 28px);
+      line-height: 1.25;
+      font-weight: 700;
+      text-shadow: 0 10px 30px rgba(0,0,0,.55);
+    }
+    .date-line {
+      display: inline-flex;
+      gap: 14px;
+      align-items: center;
+      margin-top: 24px;
+      color: #fff;
+      font-size: clamp(15px, 1.35vw, 20px);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-weight: 950;
+      padding: 10px 14px 10px 16px;
+      border-left: 5px solid var(--orange);
+      background: linear-gradient(90deg, rgba(248,149,34,.36), rgba(248,149,34,.08));
+      box-shadow: 0 14px 36px rgba(0,0,0,.2);
+      text-shadow: 0 8px 24px rgba(0,0,0,.7);
+    }
+    .hero-16 {
+      font-size: clamp(140px, 17vw, 260px);
+      line-height: .75;
+      font-weight: 950;
+      text-align: right;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255,255,255,.74);
+      text-shadow: 0 0 34px rgba(248,149,34,.32);
+      animation: glow16 4s ease-in-out infinite;
+    }
+    .next-hint {
+      position: relative;
+      z-index: 1;
+      width: min(1240px, 100%);
+      margin: 44px auto 0;
+      height: 1px;
+      background: rgba(255,255,255,.28);
+    }
+    .next-hint:before {
+      content: "";
+      display: block;
+      height: 3px;
+      width: 140px;
+      background: var(--orange);
+      animation: scan 3s ease-in-out infinite;
+    }
+    .band {
+      display: grid;
+      align-content: center;
+      background:
+        linear-gradient(90deg, rgba(30,71,151,.045) 1px, transparent 1px),
+        linear-gradient(rgba(30,71,151,.045) 1px, transparent 1px),
+        #fff;
+      background-size: 36px 36px;
+    }
+    .inner {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(320px, 1.18fr);
+      gap: clamp(28px, 5vw, 76px);
+      align-items: end;
+      margin-bottom: clamp(34px, 6vw, 82px);
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(34px, 4.4vw, 64px);
+      line-height: .96;
+      letter-spacing: 0;
+      color: var(--blue);
+      text-wrap: balance;
+    }
+    .nowrap { white-space: nowrap; }
+    .lead {
+      color: #41506b;
+      font-size: clamp(17px, 1.6vw, 22px);
+      line-height: 1.55;
+      margin: 0;
+      text-wrap: pretty;
+    }
+    .mission {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .mission-block {
+      background: rgba(255,255,255,.94);
+      padding: clamp(28px, 4vw, 58px);
+      min-height: 290px;
+    }
+    .mission-block .num {
+      color: var(--orange);
+      font-size: 13px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+    .mission-block h3 {
+      color: var(--blue);
+      font-size: clamp(22px, 3vw, 42px);
+      line-height: 1.04;
+      margin: 20px 0 18px;
+      text-wrap: balance;
+    }
+    .mission-block p {
+      color: #41506b;
+      font-size: 17px;
+      line-height: 1.58;
+      max-width: 560px;
+      text-wrap: pretty;
+    }
+    .values {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(210px, 1fr));
+      position: relative;
+      border: 0;
+      gap: 16px;
+      padding: 0;
+    }
+    .value {
+      --accent: var(--blue);
+      position: relative;
+      z-index: 1;
+      padding: 28px 16px 26px;
+      min-height: 260px;
+      text-align: center;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.96), rgba(247,249,252,.92)),
+        radial-gradient(circle at 50% 18%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 40%);
+      border: 1px solid rgba(30,71,151,.12);
+      box-shadow: 0 18px 50px rgba(30,71,151,.08);
+      transition: transform .35s ease, opacity .35s ease, filter .35s ease, box-shadow .35s ease, border-color .35s ease;
+      transform-origin: center;
+    }
+    .values:hover .value,
+    .values:focus-within .value {
+      opacity: .38;
+      filter: grayscale(.25);
+    }
+    .values:hover .value:hover,
+    .values:focus-within .value:focus-within {
+      opacity: 1;
+      filter: none;
+      transform: translateY(-16px) scale(1.08);
+      z-index: 3;
+      border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+      box-shadow:
+        0 26px 70px color-mix(in srgb, var(--accent) 22%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+    .value-integrity { --accent: #ed1c24; }
+    .value-professional { --accent: #f89522; }
+    .value-sustainability { --accent: #13a84a; }
+    .value-prestige { --accent: #1e4797; }
+    .value-creativity { --accent: #818182; }
+    .icon-wrap {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: #d1d3d4;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.03);
+      transition: box-shadow .35s ease, transform .35s ease;
+    }
+    .value:hover .icon-wrap,
+    .value:focus-within .icon-wrap {
+      transform: scale(1.04);
+      box-shadow:
+        inset 0 0 0 1px rgba(0,0,0,.03),
+        0 0 34px color-mix(in srgb, var(--accent) 36%, transparent);
+    }
+    .hex-plate {
+      position: relative;
+      width: 82px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+    }
+    .hex-plate svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hex-plate path {
+      fill: var(--accent);
+    }
+    .core-icon {
+      position: relative;
+      z-index: 1;
+      width: 38px;
+      height: 38px;
+      filter: brightness(0) invert(1);
+    }
+    .value strong {
+      display: block;
+      color: var(--accent);
+      font-size: 16px;
+      line-height: 1.2;
+      margin: 0 0 6px;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+    }
+    .value small {
+      display: block;
+      max-width: 210px;
+      margin: 14px auto 0;
+      color: #5c6678;
+      font-size: 13px;
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(8px);
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity .28s ease, transform .28s ease, max-height .28s ease;
+    }
+    .value:hover small,
+    .value:focus-within small {
+      opacity: 1;
+      transform: translateY(0);
+      max-height: 80px;
+    }
+    .fields {
+      background: var(--paper);
+      padding-bottom: clamp(80px, 8vw, 132px);
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .field {
+      min-height: 480px;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      display: flex;
+      align-items: end;
+      padding: 26px;
+    }
+    .field img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s ease;
+    }
+    .field:hover img { transform: scale(1.05); }
+    .field:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(10,28,65,.84), rgba(10,28,65,.1) 58%);
+    }
+    .field-content {
+      position: relative;
+      z-index: 1;
+    }
+    .field b {
+      display: block;
+      font-size: 24px;
+      line-height: 1.05;
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
+    .field small {
+      color: rgba(255,255,255,.8);
+      line-height: 1.45;
+    }
+    .timeline {
+      background: #0f2d68;
+      color: #fff;
+      overflow: hidden;
+    }
+    .timeline .section-head h2 { color: #fff; }
+    .timeline .lead { color: rgba(255,255,255,.72); }
+    .rail {
+      position: relative;
+      overflow: hidden;
+      padding: 40px 0 32px;
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .rail.is-dragging {
+      cursor: grabbing;
+    }
+    .rail:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 64px;
+      height: 2px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,.34) 0 7px, transparent 7px 18px);
+    }
+    .rail:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 0, rgba(248,149,34,.18), transparent 28%);
+    }
+    .rail-track {
+      display: flex;
+      width: max-content;
+      gap: 22px;
+      transition: transform .85s cubic-bezier(.2,.8,.2,1);
+      will-change: transform;
+      transform: translateX(0);
+    }
+    .rail.is-dragging .rail-track {
+      transition: none;
+    }
+    .timeline-controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin: -18px 0 14px;
+      position: relative;
+      z-index: 4;
+    }
+    .timeline-button {
+      width: 46px;
+      height: 46px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.28);
+      background: rgba(255,255,255,.08);
+      color: #fff;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease, opacity .25s ease;
+    }
+    .timeline-button:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .timeline-button:disabled {
+      opacity: .32;
+      cursor: default;
+      transform: none;
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.16);
+    }
+    .milestone {
+      --image: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.03));
+      flex: 0 0 clamp(270px, 24vw, 350px);
+      min-height: 390px;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.07)),
+        rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 28px 70px rgba(0,0,0,.18);
+      padding: 34px 30px 30px;
+      position: relative;
+      transform: translateY(0);
+      opacity: .5;
+      filter: saturate(.72);
+      transition: transform .55s ease, opacity .55s ease, filter .55s ease, box-shadow .55s ease, border-color .55s ease;
+    }
+    .milestone:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: var(--image) center / cover no-repeat;
+      opacity: .28;
+      filter: saturate(.9) contrast(.95);
+      transform: scale(1.08);
+    }
+    .milestone:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(15,45,104,.1), rgba(15,45,104,.84)),
+        linear-gradient(90deg, rgba(15,45,104,.82), rgba(15,45,104,.38));
+    }
+    .milestone.is-active {
+      opacity: 1;
+      filter: saturate(1.08);
+      transform: translateY(-14px) scale(1.03);
+      border-color: rgba(248,149,34,.72);
+      box-shadow: 0 34px 90px rgba(248,149,34,.24), 0 16px 50px rgba(0,0,0,.22);
+    }
+    .milestone.is-active:after {
+      background:
+        linear-gradient(180deg, rgba(248,149,34,.66), rgba(248,149,34,.56)),
+        linear-gradient(90deg, rgba(15,45,104,.34), rgba(15,45,104,.18));
+    }
+    .milestone.is-active:before {
+      opacity: .62;
+      filter: saturate(1.04) contrast(1.02);
+    }
+    .milestone.is-active .top-line {
+      background: #fff;
+    }
+    .milestone.is-active .node {
+      background: #fff;
+      box-shadow: 0 0 0 10px rgba(255,255,255,.2), 0 0 30px rgba(255,255,255,.8);
+    }
+    .milestone .top-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--orange);
+      transform-origin: left;
+      animation: scan 5s ease-in-out infinite;
+    }
+    .milestone .node {
+      position: absolute;
+      top: 10px;
+      left: 28px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 8px rgba(248,149,34,.18), 0 0 24px rgba(248,149,34,.65);
+    }
+    .milestone time {
+      display: inline-block;
+      color: var(--orange);
+      font-size: clamp(30px, 3vw, 44px);
+      font-weight: 950;
+      letter-spacing: 0;
+      margin-top: 30px;
+      transition: color .45s ease;
+    }
+    .milestone h3 {
+      font-size: 26px;
+      line-height: 1.15;
+      margin: 26px 0 18px;
+      text-wrap: balance;
+      transition: color .45s ease;
+    }
+    .milestone p {
+      color: rgba(255,255,255,.76);
+      line-height: 1.55;
+      margin: 0;
+      text-wrap: pretty;
+      transition: color .45s ease;
+    }
+    .milestone.is-active time,
+    .milestone.is-active h3 {
+      color: #fff;
+    }
+    .milestone.is-active p {
+      color: rgba(255,255,255,.92);
+    }
+    .projects {
+      background: #fff;
+      padding-bottom: 0;
+    }
+    .project-strip {
+      display: grid;
+      grid-template-columns: 1.35fr .9fr .9fr;
+      grid-auto-rows: 270px;
+      gap: 14px;
+    }
+    .project-strip figure {
+      position: relative;
+      overflow: hidden;
+      margin: 0;
+      background: var(--blue);
+    }
+    .project-strip figure:first-child {
+      grid-row: span 2;
+    }
+    .project-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s ease;
+    }
+    .project-strip figure:hover img { transform: scale(1.04); }
+    figcaption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      color: #fff;
+      font-size: 13px;
+      line-height: 1.35;
+      font-weight: 800;
+      text-shadow: 0 2px 14px rgba(0,0,0,.42);
+    }
+    .closing {
+      min-height: 78vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      overflow: hidden;
+      color: #fff;
+      background: #0f2d68;
+    }
+    .closing:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(10,30,70,.9), rgba(10,30,70,.48) 52%, rgba(10,30,70,.88)),
+        linear-gradient(0deg, rgba(7,18,42,.72), transparent 46%),
+        url('assets/riverside.webp') center / cover no-repeat;
+      transform: scale(1.04);
+      animation: slowPan 18s ease-in-out infinite alternate;
+    }
+    .closing:after {
+      content: "16";
+      position: absolute;
+      right: clamp(28px, 8vw, 120px);
+      bottom: clamp(26px, 6vw, 92px);
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255,255,255,.28);
+      font-size: clamp(160px, 22vw, 330px);
+      line-height: .75;
+      font-weight: 950;
+      text-shadow: 0 0 46px rgba(248,149,34,.28);
+    }
+    .closing .inner {
+      position: relative;
+      z-index: 1;
+    }
+    .closing h2 {
+      max-width: 1180px;
+      margin: 0 auto;
+      color: #fff;
+      font-size: clamp(42px, 4.4vw, 74px);
+      text-shadow:
+        0 0 10px rgba(255,255,255,.28),
+        0 0 28px rgba(248,149,34,.22),
+        0 18px 42px rgba(0,0,0,.42);
+    }
+    .closing p {
+      max-width: 760px;
+      margin: 24px auto 0;
+      color: rgba(255,255,255,.86);
+      font-size: 20px;
+      line-height: 1.55;
+      text-wrap: pretty;
+      text-shadow:
+        0 0 8px rgba(255,255,255,.18),
+        0 8px 26px rgba(0,0,0,.48);
+    }
+    .closing .kicker {
+      margin-bottom: 22px;
+      text-shadow:
+        0 0 10px rgba(248,149,34,.42),
+        0 8px 24px rgba(0,0,0,.42);
+    }
+    .site-footer {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(30,71,151,.045) 1px, transparent 1px),
+        linear-gradient(rgba(30,71,151,.045) 1px, transparent 1px),
+        #fff;
+      background-size: 34px 34px;
+      color: var(--ink);
+      padding: 46px clamp(22px, 5vw, 72px);
+      border-top: 1px solid rgba(30,71,151,.12);
+    }
+    .footer-inner {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      display: grid;
+      gap: 6px;
+      color: #2f3d56;
+      font-size: 15px;
+      line-height: 1.45;
+      max-width: 520px;
+    }
+    .footer-logo {
+      width: 178px;
+      height: auto;
+      margin-bottom: 20px;
+    }
+    .footer-brand strong {
+      color: var(--ink);
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+    .footer-brand b { color: var(--ink); }
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 14px;
+      color: var(--blue);
+      text-decoration: none;
+      border: 1px solid rgba(30,71,151,.18);
+      background: rgba(30,71,151,.04);
+      transition: transform .24s ease, background .24s ease, border-color .24s ease;
+    }
+    .social-link:hover {
+      transform: translateY(-3px);
+      background: rgba(248,149,34,.18);
+      border-color: rgba(248,149,34,.58);
+    }
+    .social-link img {
+      width: 20px;
+      height: 20px;
+      filter: invert(21%) sepia(64%) saturate(1882%) hue-rotate(210deg) brightness(90%) contrast(90%);
+      flex: 0 0 auto;
+    }
+    .social-link span {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    [data-lang="en"] .vi,
+    [data-lang="vi"] .en { display: none; }
+    @keyframes slowPan {
+      from { transform: scale(1.04) translateX(-1.5%); }
+      to { transform: scale(1.1) translateX(1.5%); }
+    }
+    @keyframes heroFade {
+      0% { opacity: 0; transform: scale(1.04) translateX(-1.5%); }
+      5% { opacity: 1; }
+      16% { opacity: 1; }
+      22% { opacity: 0; transform: scale(1.1) translateX(1.5%); }
+      100% { opacity: 0; transform: scale(1.1) translateX(1.5%); }
+    }
+    @keyframes glow16 {
+      0%, 100% { text-shadow: 0 0 24px rgba(248,149,34,.2); }
+      50% { text-shadow: 0 0 48px rgba(248,149,34,.58); }
+    }
+    @keyframes scan {
+      0%, 100% { transform: scaleX(.18); opacity: .45; }
+      50% { transform: scaleX(1); opacity: 1; }
+    }
+    @media (max-width: 980px) {
+      .nav a { display: none; }
+      .hero-grid,
+      .section-head,
+      .mission,
+      .field-grid,
+      .project-strip {
+        grid-template-columns: 1fr;
+      }
+      .hero-16 { text-align: left; }
+      .values { grid-template-columns: 1fr; }
+      .value { border-bottom: 1px solid var(--line); }
+      .field { min-height: 360px; }
+      .project-strip { grid-auto-rows: 240px; }
+      .project-strip figure:first-child { grid-row: span 1; }
+      h2 { font-size: clamp(34px, 10vw, 48px); }
+      .closing:after { opacity: .55; }
+      .footer-inner { align-items: flex-start; }
+      .social-links { width: 100%; }
+    }
+  </style>
+</head>
+<body data-lang="vi">
+  <header class="topbar">
+    <img class="logo" src="assets/mhc-logo.svg" alt="Minh Hung M&C">
+    <nav class="nav">
+      <a class="vi" href="#overview">Tuyên ngôn doanh nghiệp</a><a class="en" href="#overview">Corporate statement</a>
+      <a class="vi" href="#fields">Lĩnh vực</a><a class="en" href="#fields">Fields</a>
+      <a class="vi" href="#journey">Hành trình</a><a class="en" href="#journey">Journey</a>
+      <div class="lang" aria-label="Language switcher">
+        <button class="active" type="button" data-set-lang="vi">VI</button>
+        <button type="button" data-set-lang="en">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img class="hero-slide" src="assets/hau-giang.webp" alt="Kho Xăng dầu Đầu mối Hậu Giang">
+      <img class="hero-slide" src="assets/dai-dung.webp" alt="Nhà máy thép Đại Dũng - An Hạ 3">
+      <img class="hero-slide" src="assets/van-giao.webp" alt="Solar Farm Văn Giáo 2">
+      <img class="hero-slide" src="assets/airport.webp" alt="Sân bay Phú Quốc">
+      <img class="hero-slide" src="assets/dongwha.webp" alt="Nhà máy Gỗ VRG Dongwha - Bình Phước">
+      <img class="hero-slide" src="assets/riverside.webp" alt="Phú Thị Riverside">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-company vi">CÔNG TY CỔ PHẦN MINH HƯNG M&C</div>
+          <div class="hero-company en">MINH HUNG M&C JOINT STOCK COMPANY</div>
+          <h1 class="hero-title vi"><span class="line highlight">Lễ kỷ niệm</span><span class="line">16 năm thành lập</span></h1>
+          <h1 class="hero-title en"><span class="line highlight">16th Anniversary</span><span class="line">Celebration</span></h1>
+          <div class="hero-copy vi">Xây chất lượng - Dựng niềm tin</div>
+          <div class="hero-copy en">Build Quality - Build Trust</div>
+          <div class="date-line">
+            <span>26/07/2010 - 26/07/2026</span>
+          </div>
+        </div>
+        <div class="hero-16">16</div>
+      </div>
+      <div class="next-hint"></div>
+    </section>
+
+    <section class="band" id="overview">
+      <div class="inner">
+        <div class="section-head">
+          <h2 class="vi">Tầm nhìn và <span class="nowrap">sứ mệnh</span></h2>
+          <h2 class="en">Vision and <span class="nowrap">Mission</span></h2>
+          <p class="lead vi">Trên hành trình phát triển bền vững, <span class="nowrap">Minh Hưng M&C</span> kiên định kiến tạo những giá trị lâu dài cho khách hàng, đối tác, cộng đồng và đất nước.</p>
+          <p class="lead en">On its sustainable growth journey, <span class="nowrap">Minh Hung M&C</span> remains committed to creating lasting value for clients, partners, communities, and the nation.</p>
+        </div>
+        <div class="mission">
+          <article class="mission-block">
+            <div class="num vi">TẦM NHÌN</div>
+            <div class="num en">VISION</div>
+            <h3 class="vi">Trở thành Doanh nghiệp phát triển bền vững, Top 500 <span class="nowrap">Doanh nghiệp Việt Nam</span> <span class="nowrap">năm 2030</span></h3>
+            <h3 class="en">To become a sustainably growing enterprise, among Vietnam's Top 500 Enterprises <span class="nowrap">by 2030</span></h3>
+            <p class="vi">Định hướng phát triển dài hạn, bền vững và sẵn sàng cho giai đoạn tăng trưởng mạnh mẽ đến năm 2030.</p>
+            <p class="en">A long-term direction for sustainable development and strong growth toward 2030.</p>
+          </article>
+          <article class="mission-block">
+            <div class="num vi">SỨ MỆNH</div>
+            <div class="num en">MISSION</div>
+            <h3 class="vi">Kiến tạo các giá trị bền vững, góp phần xây dựng hưng thịnh cho <span class="nowrap">xã hội</span> và <span class="nowrap">đất nước</span></h3>
+            <h3 class="en">To create sustainable values that contribute to a prosperous society <span class="nowrap">and nation</span></h3>
+            <p class="vi">Mỗi công trình, mỗi dự án và mỗi cam kết đều hướng đến giá trị bền vững cho hôm nay và tương lai.</p>
+            <p class="en">Every project, every commitment, and every milestone is guided by sustainable value for today and the future.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="inner">
+        <div class="section-head">
+          <h2 class="vi">Giá trị <span class="nowrap">cốt lõi</span></h2>
+          <h2 class="en">Core <span class="nowrap">values</span></h2>
+          <p class="lead vi">Những giá trị làm nên bản lĩnh <span class="nowrap">Minh Hưng M&C</span>: rõ ràng trong cam kết, bền bỉ trong thực thi và trách nhiệm trong từng công trình.</p>
+          <p class="lead en">The values that define <span class="nowrap">Minh Hung M&C</span>: clarity in commitment, consistency in execution, and responsibility in every project.</p>
+        </div>
+        <div class="values">
+          <div class="value value-integrity" tabindex="0">
+            <div class="icon-wrap">
+              <div class="hex-plate">
+                <svg viewBox="0 0 96 84" aria-hidden="true"><path d="M31 4h34c4 0 7 2 9 6l17 29c2 3 2 7 0 10L74 74c-2 4-5 6-9 6H31c-4 0-7-2-9-6L5 49c-2-3-2-7 0-10l17-29c2-4 5-6 9-6Z"></path></svg>
+                <img class="core-icon" src="assets/icon-integrity.svg" alt="">
+              </div>
+            </div>
+            <strong class="vi"><span class="nowrap">Chính trực</span></strong>
+            <strong class="en"><span class="nowrap">Integrity</span></strong>
+            <small class="vi">Minh bạch trong cam kết, nhất quán trong <span class="nowrap">hành động</span>.</small>
+            <small class="en">Transparent in commitments, consistent in actions.</small>
+          </div>
+          <div class="value value-professional" tabindex="0">
+            <div class="icon-wrap">
+              <div class="hex-plate">
+                <svg viewBox="0 0 96 84" aria-hidden="true"><path d="M31 4h34c4 0 7 2 9 6l17 29c2 3 2 7 0 10L74 74c-2 4-5 6-9 6H31c-4 0-7-2-9-6L5 49c-2-3-2-7 0-10l17-29c2-4 5-6 9-6Z"></path></svg>
+                <img class="core-icon" src="assets/icon-professional.svg" alt="">
+              </div>
+            </div>
+            <strong class="vi"><span class="nowrap">Chuyên nghiệp</span></strong>
+            <strong class="en"><span class="nowrap">Professional</span></strong>
+            <small class="vi">Chuẩn mực trong quy trình, chỉn chu trong từng chi tiết.</small>
+            <small class="en">Disciplined in process, meticulous in every detail.</small>
+          </div>
+          <div class="value value-sustainability" tabindex="0">
+            <div class="icon-wrap">
+              <div class="hex-plate">
+                <svg viewBox="0 0 96 84" aria-hidden="true"><path d="M31 4h34c4 0 7 2 9 6l17 29c2 3 2 7 0 10L74 74c-2 4-5 6-9 6H31c-4 0-7-2-9-6L5 49c-2-3-2-7 0-10l17-29c2-4 5-6 9-6Z"></path></svg>
+                <img class="core-icon" src="assets/icon-sustainability.svg" alt="">
+              </div>
+            </div>
+            <strong class="vi"><span class="nowrap">Bền vững</span></strong>
+            <strong class="en"><span class="nowrap">Sustainability</span></strong>
+            <small class="vi">Phát triển hài hòa giữa hiệu quả và giá trị lâu dài.</small>
+            <small class="en">Balancing performance with long-term value.</small>
+          </div>
+          <div class="value value-prestige" tabindex="0">
+            <div class="icon-wrap">
+              <div class="hex-plate">
+                <svg viewBox="0 0 96 84" aria-hidden="true"><path d="M31 4h34c4 0 7 2 9 6l17 29c2 3 2 7 0 10L74 74c-2 4-5 6-9 6H31c-4 0-7-2-9-6L5 49c-2-3-2-7 0-10l17-29c2-4 5-6 9-6Z"></path></svg>
+                <img class="core-icon" src="assets/icon-prestige.svg" alt="">
+              </div>
+            </div>
+            <strong class="vi"><span class="nowrap">Uy tín</span></strong>
+            <strong class="en"><span class="nowrap">Prestige</span></strong>
+            <small class="vi">Gìn giữ niềm tin bằng chất lượng và <span class="nowrap">trách nhiệm</span>.</small>
+            <small class="en">Sustaining trust through quality and responsibility.</small>
+          </div>
+          <div class="value value-creativity" tabindex="0">
+            <div class="icon-wrap">
+              <div class="hex-plate">
+                <svg viewBox="0 0 96 84" aria-hidden="true"><path d="M31 4h34c4 0 7 2 9 6l17 29c2 3 2 7 0 10L74 74c-2 4-5 6-9 6H31c-4 0-7-2-9-6L5 49c-2-3-2-7 0-10l17-29c2-4 5-6 9-6Z"></path></svg>
+                <img class="core-icon" src="assets/icon-creativity.svg" alt="">
+              </div>
+            </div>
+            <strong class="vi"><span class="nowrap">Sáng tạo</span></strong>
+            <strong class="en"><span class="nowrap">Creativity</span></strong>
+            <small class="vi">Đổi mới có kiểm soát để tạo giải pháp <span class="nowrap">hiệu quả hơn</span>.</small>
+            <small class="en">Controlled innovation for more effective solutions.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fields" id="fields">
+      <div class="inner">
+        <div class="section-head">
+          <h2 class="vi">Bốn lĩnh vực <span class="nowrap">hoạt động</span></h2>
+          <h2 class="en">Four operation <span class="nowrap">fields</span></h2>
+          <p class="lead vi">Từ xây dựng dân dụng, công nghiệp đến năng lượng tái tạo, Oil & Gas và bất động sản, <span class="nowrap">Minh Hưng M&C</span> từng bước mở rộng hệ sinh thái hoạt động.</p>
+          <p class="lead en">From civil and industrial construction to renewable energy, Oil & Gas, and real estate, <span class="nowrap">Minh Hung M&C</span> continues to expand its operating ecosystem.</p>
+        </div>
+        <div class="field-grid">
+          <article class="field"><img src="assets/dai-dung.webp" alt=""><div class="field-content"><b class="vi">TỔNG THẦU EPC DÂN DỤNG & CÔNG NGHIỆP</b><b class="en">EPC CIVIL & INDUSTRIAL CONSTRUCTION</b></div></article>
+          <article class="field"><img src="assets/hau-giang.webp" alt=""><div class="field-content"><b class="vi">TỔNG THẦU EPC OIL & GAS</b><b class="en">EPC OIL & GAS CONSTRUCTION</b></div></article>
+          <article class="field"><img src="assets/van-giao.webp" alt=""><div class="field-content"><b class="vi">ĐẦU TƯ & XÂY DỰNG DỰ ÁN NĂNG LƯỢNG TÁI TẠO</b><b class="en">INVESTMENT AND CONSTRUCTION OF RENEWABLE ENERGY PROJECTS</b></div></article>
+          <article class="field"><img src="assets/riverside.webp" alt=""><div class="field-content"><b class="vi">KINH DOANH BẤT ĐỘNG SẢN</b><b class="en">REAL ESTATE BUSINESS</b></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline" id="journey">
+      <div class="inner">
+        <div class="section-head">
+          <h2 class="vi">Hành trình <span class="nowrap">16 năm</span></h2>
+          <h2 class="en">A 16-year <span class="nowrap">journey</span></h2>
+          <p class="lead vi">Từ ngày thành lập 26.07.2010 đến cột mốc 16 năm, <span class="nowrap">Minh Hưng M&C</span> đã không ngừng chuyển mình, nâng tầm năng lực và mở rộng vị thế.</p>
+          <p class="lead en">From its establishment on July 26th, 2010 to the 16-year milestone, <span class="nowrap">Minh Hung M&C</span> has continually transformed, strengthened capabilities, and expanded its position.</p>
+        </div>
+        <div class="timeline-controls" aria-label="Timeline controls">
+          <button class="timeline-button timeline-prev" type="button" aria-label="Mốc trước">&#8592;</button>
+          <button class="timeline-button timeline-next" type="button" aria-label="Mốc sau">&#8594;</button>
+        </div>
+        <div class="rail" aria-label="Timeline carousel">
+          <div class="rail-track">
+            <article class="milestone" style="--image:url('assets/hau-giang.webp')"><span class="top-line"></span><span class="node"></span><time>2010</time><h3 class="vi">Hình thành</h3><h3 class="en">Established</h3><p class="vi">Thành lập ngày 26/07/2010 với định hướng phát triển bền vững và kiến tạo công trình chất lượng.</p><p class="en">Established on July 26th, 2010 with a vision for sustainable development and high-quality projects.</p></article>
+            <article class="milestone" style="--image:url('assets/dai-dung.webp')"><span class="top-line"></span><span class="node"></span><time>2011-2014</time><h3 class="vi">Xây dựng</h3><h3 class="en">Build up</h3><p class="vi">Trở thành nhà thầu chính nhiều dự án nhà xưởng, từng bước xây dựng uy tín với chủ đầu tư trong nước.</p><p class="en">Became the main contractor for factory projects and gradually built credibility with domestic investors.</p></article>
+            <article class="milestone" style="--image:url('assets/van-giao.webp')"><span class="top-line"></span><span class="node"></span><time>2015-2018</time><h3 class="vi">Tiến bước</h3><h3 class="en">Forward</h3><p class="vi">Mở rộng EPC và đầu tư năng lượng tái tạo, tham gia thi công 500MW solar farm.</p><p class="en">Expanded into EPC and renewable energy investment, participating in 500MW of solar farms.</p></article>
+            <article class="milestone" style="--image:url('assets/phu-quoc.webp')"><span class="top-line"></span><span class="node"></span><time>2019-2020</time><h3 class="vi">Nâng tầm</h3><h3 class="en">Up level</h3><p class="vi">Tái định vị thương hiệu thành DTCons, nâng cao chất lượng nhân sự và lần đầu vượt mốc doanh thu 1.000 tỷ đồng/năm.</p><p class="en">Repositioned as DTCons, strengthened talent development, and surpassed VND 1,000 billion annual revenue.</p></article>
+            <article class="milestone" style="--image:url('assets/dongwha.webp')"><span class="top-line"></span><span class="node"></span><time>2021-2023</time><h3 class="vi">Khẳng định <span class="nowrap">thương hiệu</span></h3><h3 class="en">Brand <span class="nowrap">affirmation</span></h3><p class="vi">Tăng cường chuyển đổi số, quản trị tập trung và triển khai thành công các dự án trong bối cảnh nhiều thách thức.</p><p class="en">Accelerated digital transformation, centralized management, and delivered projects through challenging conditions.</p></article>
+            <article class="milestone" style="--image:url('assets/airport.webp')"><span class="top-line"></span><span class="node"></span><time>2024-2026</time><h3 class="vi">Vững bước <span class="nowrap">vươn xa</span></h3><h3 class="en">Steady for <span class="nowrap">growth</span></h3><p class="vi">Mở rộng hệ sinh thái bốn mảng kinh doanh cốt lõi, sẵn sàng cho giai đoạn tăng trưởng 2025-2030.</p><p class="en">Expanded the four-sector ecosystem, ready for the 2025-2030 growth phase.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="inner">
+        <div class="kicker vi">Minh Hưng M&C | 26/07/2010 - 26/07/2026</div>
+        <div class="kicker en">Minh Hung M&C | 26/07/2010 - 26/07/2026</div>
+        <h2 class="vi">16 năm vững nền tảng,<br>mở tiếp một hành trình<br><span class="nowrap">bền vững hơn</span></h2>
+        <h2 class="en">16 years of solid foundation, opening the next <span class="nowrap">sustainable journey</span></h2>
+        <p class="vi">Cột mốc 16 năm là lời tri ân đến đội ngũ, khách hàng và đối tác đã đồng hành cùng <span class="nowrap">Minh Hưng M&C</span> trên hành trình kiến tạo giá trị.</p>
+        <p class="en">The 16-year milestone is a tribute to the teams, clients, and partners who have accompanied <span class="nowrap">Minh Hung M&C</span> on its value-creating journey.</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img class="footer-logo" src="assets/mhc-logo.svg" alt="Minh Hung M&C">
+          <strong class="vi">CÔNG TY CỔ PHẦN MINH HƯNG M&C</strong>
+          <strong class="en">MINH HUNG M&C JOINT STOCK COMPANY</strong>
+          <span class="vi"><b>Trụ sở:</b> 267 Đường Bình Trị Đông, Phường Bình Trị Đông, <span class="nowrap">Tp. Hồ Chí Minh</span></span>
+          <span class="en"><b>Head office:</b> 267 Binh Tri Dong Street, Binh Tri Dong Ward, Ho Chi Minh City</span>
+          <span class="vi"><b>Văn phòng:</b> Tầng 7, Block C, Tòa nhà Waseco, Số 10 Đường Phổ Quang, Phường Tân Sơn Hòa, <span class="nowrap">Tp. Hồ Chí Minh</span></span>
+          <span class="en"><b>Office:</b> 7th Floor, Block C, Waseco Building, 10 Pho Quang Street, Tan Son Hoa Ward, Ho Chi Minh City</span>
+          <span class="vi"><b>Mã số thuế:</b> 0310194796</span>
+          <span class="en"><b>Tax code:</b> 0310194796</span>
+          <span><b>Điện thoại:</b> 028 6254 9898</span>
+          <span>Email: info@minhhungmc.com</span>
+        </div>
+        <div class="social-links" aria-label="Official channels">
+          <a class="social-link" href="https://www.youtube.com/@minhhungmc" target="_blank" rel="noopener noreferrer">
+            <img src="assets/icon-youtube.svg" alt="">
+            <span>YouTube</span>
+          </a>
+          <a class="social-link" href="https://www.facebook.com/minhhungmc.com.vn" target="_blank" rel="noopener noreferrer">
+            <img src="assets/icon-facebook.svg" alt="">
+            <span>Facebook</span>
+          </a>
+          <a class="social-link" href="https://minhhungmc.com/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/icon-website.svg" alt="">
+            <span>Website</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const body = document.body;
+    const buttons = document.querySelectorAll("[data-set-lang]");
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        body.dataset.lang = button.dataset.setLang;
+        buttons.forEach((item) => item.classList.toggle("active", item === button));
+      });
+    });
+
+    const rail = document.querySelector(".rail");
+    const railTrack = document.querySelector(".rail-track");
+    const railPrev = document.querySelector(".timeline-prev");
+    const railNext = document.querySelector(".timeline-next");
+    const milestones = Array.from(document.querySelectorAll(".rail-track .milestone"));
+    let activeMilestone = 0;
+    let milestoneTimer;
+    let currentTranslate = 0;
+    let dragStartX = 0;
+    let dragStartTranslate = 0;
+    let isDraggingRail = false;
+
+    function clamp(value, min, max) {
+      return Math.min(Math.max(value, min), max);
+    }
+
+    function railBounds() {
+      const railCenter = rail.clientWidth / 2;
+      const first = milestones[0];
+      const last = milestones[milestones.length - 1];
+      return {
+        max: railCenter - (first.offsetLeft + first.offsetWidth / 2),
+        min: railCenter - (last.offsetLeft + last.offsetWidth / 2)
+      };
+    }
+
+    function translateForMilestone(index) {
+      const { min, max } = railBounds();
+      const activeCard = milestones[index];
+      const railCenter = rail.clientWidth / 2;
+      const cardCenter = activeCard.offsetLeft + activeCard.offsetWidth / 2;
+      return clamp(railCenter - cardCenter, min, max);
+    }
+
+    function updateRailControls() {
+      if (!railPrev || !railNext) return;
+      railPrev.disabled = activeMilestone === 0;
+      railNext.disabled = activeMilestone === milestones.length - 1;
+    }
+
+    function setRailTranslate(value) {
+      const { min, max } = railBounds();
+      currentTranslate = clamp(value, min, max);
+      railTrack.style.transform = `translateX(${currentTranslate}px)`;
+    }
+
+    function setActiveMilestone(index) {
+      activeMilestone = clamp(index, 0, milestones.length - 1);
+      milestones.forEach((card) => card.classList.remove("is-active"));
+      const activeCard = milestones[activeMilestone];
+      activeCard.classList.add("is-active");
+      setRailTranslate(translateForMilestone(activeMilestone));
+      updateRailControls();
+    }
+
+    function syncNearestMilestone() {
+      const railCenter = rail.clientWidth / 2;
+      const visibleCenter = -currentTranslate + railCenter;
+      const nearestIndex = milestones.reduce((bestIndex, card, index) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const bestCard = milestones[bestIndex];
+        const bestCenter = bestCard.offsetLeft + bestCard.offsetWidth / 2;
+        return Math.abs(cardCenter - visibleCenter) < Math.abs(bestCenter - visibleCenter) ? index : bestIndex;
+      }, 0);
+      setActiveMilestone(nearestIndex);
+    }
+
+    function startMilestoneCarousel() {
+      clearInterval(milestoneTimer);
+      milestoneTimer = setInterval(() => {
+        setActiveMilestone(activeMilestone === milestones.length - 1 ? 0 : activeMilestone + 1);
+      }, 3600);
+    }
+
+    if (rail && railTrack && milestones.length) {
+      setActiveMilestone(0);
+      startMilestoneCarousel();
+      railPrev?.addEventListener("click", () => {
+        setActiveMilestone(activeMilestone - 1);
+        startMilestoneCarousel();
+      });
+      railNext?.addEventListener("click", () => {
+        setActiveMilestone(activeMilestone + 1);
+        startMilestoneCarousel();
+      });
+      milestones.forEach((card, index) => {
+        card.addEventListener("click", () => {
+          setActiveMilestone(index);
+          startMilestoneCarousel();
+        });
+      });
+      rail.addEventListener("pointerdown", (event) => {
+        isDraggingRail = true;
+        dragStartX = event.clientX;
+        dragStartTranslate = currentTranslate;
+        rail.classList.add("is-dragging");
+        rail.setPointerCapture(event.pointerId);
+        clearInterval(milestoneTimer);
+      });
+      rail.addEventListener("pointermove", (event) => {
+        if (!isDraggingRail) return;
+        setRailTranslate(dragStartTranslate + event.clientX - dragStartX);
+      });
+      function stopRailDrag(event) {
+        if (!isDraggingRail) return;
+        isDraggingRail = false;
+        rail.classList.remove("is-dragging");
+        if (rail.hasPointerCapture(event.pointerId)) {
+          rail.releasePointerCapture(event.pointerId);
+        }
+        syncNearestMilestone();
+        startMilestoneCarousel();
+      }
+      rail.addEventListener("pointerup", stopRailDrag);
+      rail.addEventListener("pointercancel", stopRailDrag);
+      rail.addEventListener("wheel", (event) => {
+        if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) && !event.shiftKey) return;
+        event.preventDefault();
+        const direction = (event.deltaX || event.deltaY) > 0 ? 1 : -1;
+        setActiveMilestone(activeMilestone + direction);
+        startMilestoneCarousel();
+      }, { passive: false });
+      window.addEventListener("resize", () => setActiveMilestone(activeMilestone));
+    }
+  </script>
+</body>
+</html>
+
