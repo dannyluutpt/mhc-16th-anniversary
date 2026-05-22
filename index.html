@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MHC 16 Years Landing Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --blue: #1e4797;
@@ -15,7 +18,7 @@
       --ink: #10213f;
       --paper: #f7f9fc;
       --line: rgba(30, 71, 151, .16);
-      font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
     }
     * { box-sizing: border-box; }
     body {
@@ -23,6 +26,9 @@
       color: var(--ink);
       background: #fff;
       overflow-x: hidden;
+      font-family: inherit;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
     }
     html { scroll-behavior: smooth; }
     .topbar {
@@ -315,12 +321,14 @@
       transform-origin: center;
     }
     .values:hover .value,
-    .values:focus-within .value {
+    .values:focus-within .value,
+    .values.has-active .value {
       opacity: .38;
       filter: grayscale(.25);
     }
     .values:hover .value:hover,
-    .values:focus-within .value:focus-within {
+    .values:focus-within .value:focus-within,
+    .values.has-active .value.is-active {
       opacity: 1;
       filter: none;
       transform: translateY(-16px) scale(1.08);
@@ -347,7 +355,8 @@
       transition: box-shadow .35s ease, transform .35s ease;
     }
     .value:hover .icon-wrap,
-    .value:focus-within .icon-wrap {
+    .value:focus-within .icon-wrap,
+    .value.is-active .icon-wrap {
       transform: scale(1.04);
       box-shadow:
         inset 0 0 0 1px rgba(0,0,0,.03),
@@ -399,7 +408,8 @@
       transition: opacity .28s ease, transform .28s ease, max-height .28s ease;
     }
     .value:hover small,
-    .value:focus-within small {
+    .value:focus-within small,
+    .value.is-active small {
       opacity: 1;
       transform: translateY(0);
       max-height: 80px;
@@ -430,7 +440,8 @@
       object-fit: cover;
       transition: transform .7s ease;
     }
-    .field:hover img { transform: scale(1.05); }
+    .field:hover img,
+    .field.is-inview img { transform: scale(1.045); }
     .field:after {
       content: "";
       position: absolute;
@@ -786,15 +797,18 @@
     }
     .footer-brand b { color: var(--ink); }
     .social-links {
-      display: flex;
-      align-items: center;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(150px, 1fr));
+      align-items: stretch;
       gap: 12px;
-      flex-wrap: wrap;
+      min-width: min(100%, 520px);
     }
     .social-link {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
+      width: 100%;
       min-height: 44px;
       padding: 10px 14px;
       color: var(--blue);
@@ -856,10 +870,11 @@
       .field { min-height: 360px; }
       .project-strip { grid-auto-rows: 240px; }
       .project-strip figure:first-child { grid-row: span 1; }
-      h2 { font-size: clamp(34px, 10vw, 48px); }
+      h2 { font-size: clamp(34px, 7vw, 46px); }
       .closing:after { opacity: .55; }
       .footer-inner { align-items: flex-start; }
       .social-links { width: 100%; }
+      .social-links { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1223,6 +1238,64 @@
         startMilestoneCarousel();
       }, { passive: false });
       window.addEventListener("resize", () => setActiveMilestone(activeMilestone));
+    }
+
+    const valueCards = Array.from(document.querySelectorAll(".value"));
+    const valuesWrap = document.querySelector(".values");
+    const fieldCards = Array.from(document.querySelectorAll(".field"));
+    const isMobileViewport = () => window.matchMedia("(max-width: 980px)").matches;
+
+    function setActiveValue(card) {
+      if (!valuesWrap) return;
+      valuesWrap.classList.add("has-active");
+      valueCards.forEach((item) => item.classList.toggle("is-active", item === card));
+    }
+
+    let mobileActiveTick = false;
+    function updateMobileActiveValue() {
+      mobileActiveTick = false;
+      if (!isMobileViewport() || !valuesWrap || !valueCards.length) {
+        valuesWrap?.classList.remove("has-active");
+        valueCards.forEach((card) => card.classList.remove("is-active"));
+        return;
+      }
+
+      const viewportTarget = window.innerHeight * 0.52;
+      const candidate = valueCards
+        .map((card) => {
+          const rect = card.getBoundingClientRect();
+          const center = rect.top + rect.height / 2;
+          const visible = rect.bottom > window.innerHeight * 0.18 && rect.top < window.innerHeight * 0.82;
+          return { card, visible, distance: Math.abs(center - viewportTarget) };
+        })
+        .filter((item) => item.visible)
+        .sort((a, b) => a.distance - b.distance)[0];
+
+      if (candidate) setActiveValue(candidate.card);
+    }
+
+    function scheduleMobileActiveValue() {
+      if (mobileActiveTick) return;
+      mobileActiveTick = true;
+      requestAnimationFrame(updateMobileActiveValue);
+    }
+
+    if ("IntersectionObserver" in window) {
+      const valueObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) scheduleMobileActiveValue();
+      }, { threshold: [0.42, 0.58, 0.74], rootMargin: "-24% 0px -28% 0px" });
+
+      valueCards.forEach((card) => valueObserver.observe(card));
+
+      const fieldObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle("is-inview", entry.isIntersecting && entry.intersectionRatio > 0.45);
+        });
+      }, { threshold: [0.28, 0.45, 0.62], rootMargin: "-18% 0px -20% 0px" });
+
+      fieldCards.forEach((card) => fieldObserver.observe(card));
+      window.addEventListener("scroll", scheduleMobileActiveValue, { passive: true });
+      window.addEventListener("resize", scheduleMobileActiveValue);
     }
   </script>
 </body>
